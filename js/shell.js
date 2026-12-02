@@ -1,0 +1,155 @@
+/* POSTER — kabuk: ana sayfa ve araç çalışma alanları.
+   Tek ekranda her şey yerine: ana sayfada aracı seç, o aracın alanına gir.
+   Altta tek ve ortak bir belge durur — araç değiştirince katmanların yerinde kalır.
+   "Tuval modu" eski tam panelin kendisi; her şeyi birden görmek isteyince oraya geçilir. */
+(function(){
+const $=id=>document.getElementById(id);
+
+/* panel birimleri — her araç hangilerini göstereceğini sayar.
+   bos: hiçbir katman seçili değilken · kat: bir katman seçiliyken */
+const TOOLS=[
+  {k:'canvas',n:'Tuval modu',d:'Her şey tek ekranda — eski tam panel',
+   ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 10h12"/>',
+   rail:'*', bos:'*', kat:'*'},
+
+  {k:'poster',n:'Poster düzeni',d:'Boyut, palet, şablon, katman ekleme',
+   ic:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 8h10M7 12h7M7 16h4"/>',
+   rail:['select','text','shape','image','hand'], any:true,
+   bos:['size','outputs','palette','template','add','docfx','project'], kat:['arrange']},
+
+  {k:'type',n:'Tipografi',d:'Yazı tipi, punto, aralık, tek tek harfler',
+   ic:'<path d="M5 6h14M12 6v13M9 19h6"/>',
+   rail:['select','text','hand'], bos:['addtext'], kat:['text','letter','motion','arrange']},
+
+  {k:'split',n:'Split Type',d:'Harfleri ızgara hücrelerine geren dizgi',
+   ic:'<rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="7"/><rect x="3" y="13" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/>',
+   rail:['select','hand'], bos:['addsplit'], kat:['split','arrange']},
+
+  {k:'ink',n:'Mürekkep stüdyosu',d:'Yayılma, yıpratma, 11 efekt, 28 hazır görünüm',
+   ic:'<path d="M12 3s6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 9.5 12 3 12 3z"/>',
+   rail:['select','hand'], bos:['inkempty'], kat:['ink']},
+
+  {k:'image',n:'Görsel',d:'Yükle, kırp, arka planı kaldır, renklendir',
+   ic:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/>',
+   rail:['select','image','hand'], act:['rBg','rCas'],
+   bos:['addimage'], kat:['image','arrange']},
+
+  {k:'shape',n:'Şekil',d:'Hazır şekiller, köşe, kontur, dolgu',
+   ic:'<rect x="3" y="11" width="9" height="9"/><circle cx="16" cy="8" r="5"/>',
+   rail:['select','shape','hand'], bos:['shapes'], kat:['shape','arrange']},
+
+  {k:'pen',n:'Kalem',d:'Altın kıvrımlı eğri motoru — çiz, katmana çevir',
+   ic:'<path d="M4 20c4-1 5-6 9-9s6-2 7-5"/><path d="M4 20l2-5"/>',
+   rail:['pen','hand'], bos:[], kat:[]},
+
+  {k:'motion',n:'Hareket',d:'Kusursuz döngü — WebM video çıktısı',
+   ic:'<path d="M7 4l13 8-13 8z"/>',
+   rail:['select','hand'], any:true, bos:['motionempty'], kat:['motion','arrange']},
+
+  /* taş işi kendi çalışma alanını kuruyor (sabit 1600×1000 tuval, kendi paneli):
+     POSTER'ın rayı ve katman paneli bu alanda susuyor — bkz. js/stone.js */
+  {k:'stone',n:'Taş işi',d:'Boncuk ve düğmeyle yazı — gerçek taş fotoğraflarıyla',
+   ic:'<path d="M12 3l3.2 4.2L21 9l-4 4 .8 6-5.8-2.8L6.2 19 7 13l-4-4 5.8-1.8z"/>',
+   rail:[], bos:[], kat:[]},
+
+  {k:'presets',n:'Şablonlar',d:'33 hazır tasarım — birine bas, üzerinde çalış',
+   ic:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/>',
+   rail:['select','text','hand'], any:true,
+   bos:['gallery'], kat:['gallery','text','ink','arrange']},
+
+  {k:'out',n:'Dışa aktar',d:'PNG, JPG, SVG, video, ZIP ve proje dosyası',
+   ic:'<path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 21h16"/>',
+   rail:['select','hand'], bos:['size','outputs','project'], kat:['size','outputs','project']}
+];
+const BY={};TOOLS.forEach(t=>BY[t.k]=t);
+
+let cur=null;          /* null = ana sayfa */
+let last='canvas';     /* "son çalışma" buraya döner */
+let prev='poster';     /* tuval moduna geçmeden önceki araç — takas buraya döner */
+
+function shows(unit,hasLayer){
+  if(!cur)return false;
+  const t=BY[cur];if(!t)return false;
+  const list=hasLayer?t.kat:t.bos;
+  return list==='*'||list.indexOf(unit)>=0;
+}
+function all(){return !cur||BY[cur].bos==='*';}
+
+/* ---------- ana sayfa ---------- */
+function paintHome(){
+  const host=$('homeGrid');
+  if(!host||host.childElementCount)return;
+  TOOLS.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='card';b.type='button';b.dataset.tool=t.k;
+    b.innerHTML='<svg viewBox="0 0 24 24">'+t.ic+'</svg>'+
+      '<strong>'+t.n+'</strong><span>'+t.d+'</span>';
+    b.addEventListener('click',()=>go(t.k));
+    host.appendChild(b);
+  });
+}
+function sync(){
+  document.body.dataset.view=cur||'home';
+  const name=$('shellName');
+  if(name)name.textContent=cur?BY[cur].n:'';
+  const sw=$('shellSwap');
+  if(sw){
+    sw.textContent=cur==='canvas'?(BY[prev].n+' ⇄'):'Tuval modu ⇄';
+    sw.title=cur==='canvas'?('Odaklı alana dön: '+BY[prev].n):'Tüm paneller tek ekranda';
+  }
+  const cont=$('homeCont');
+  if(cont)cont.textContent='Son çalışma: '+(BY[last]?BY[last].n:'Tuval modu');
+  if(cur&&window.Editor){
+    Editor.applyTool&&Editor.applyTool(BY[cur]);
+    Editor.buildProps();
+  }
+  if(window.Gallery)Gallery.sync(cur);
+  if(window.Stone)Stone.sync(cur);
+}
+/* görünümü değiştir. push=false ise tarayıcı geçmişine dokunulmaz
+   (geri/ileri tuşundan gelirken yeni kayıt eklememek için). */
+function apply(k,push){
+  if(k&&!BY[k])return;
+  /* kalemden çıkarken çizimi katmana bağla, yarım iş kaybolmasın */
+  if(cur==='pen'&&k!=='pen'&&window.Pen&&Pen.commit)Pen.commit();
+  if(k==='canvas'&&cur&&cur!=='canvas')prev=cur;
+  cur=k||null;
+  if(k){last=k;try{localStorage.setItem('poster.tool',k);}catch(e){}}
+  if(push!==false)try{
+    history.pushState({tool:cur},'',k?('#'+k):location.pathname+location.search);
+  }catch(e){}
+  sync();
+  if(k&&window.Editor&&Editor.refit)Editor.refit();
+}
+const go=k=>apply(k,true);
+const home=()=>apply(null,true);
+
+function init(){
+  paintHome();
+  try{const k=localStorage.getItem('poster.tool');if(k&&BY[k])last=k;}catch(e){}
+  const b=$('shellBack');if(b)b.addEventListener('click',home);
+  const c=$('homeCont');if(c)c.addEventListener('click',()=>go(last));
+  const s=$('shellSwap');if(s)s.addEventListener('click',()=>go(cur==='canvas'?prev:'canvas'));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&cur&&!Editor.letters()&&!document.querySelector('.mpanel:not([hidden])')){
+      const t=document.activeElement;
+      if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+      home();
+    }
+  });
+  /* tarayıcının geri/ileri tuşu: adresin kendisi hangi araçta olduğumuzu taşısın.
+     geçmişten gelirken yeni kayıt eklemiyoruz, yoksa geri tuşu kilitlenir. */
+  window.addEventListener('popstate',e=>{
+    const k=(e.state&&e.state.tool)||keyOf(location.hash);
+    apply(k&&BY[k]?k:null,false);
+  });
+  /* adreste bir araç yazıyorsa (yeniden yükleme, yer imi) oraya aç */
+  const h=keyOf(location.hash);
+  if(h&&BY[h])apply(h,false);else sync();
+}
+const keyOf=hash=>(hash||'').replace(/^#/,'');
+
+window.Shell={TOOLS,BY,init,go,home,shows,all,
+  get tool(){return cur;},
+  get last(){return last;}};
+})();

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POSTER</title>
+<meta name="description" content="POSTER — katmanlı, özgür bir yaratıcı görsel editörü. Tuvalde doğrudan düzenleme, içeriğe duyarlı ölçekleme, yapay zekâ ile arka plan kaldırma, çizim motoru, efektler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;900&family=Merriweather:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,800;1,400;1,800&family=Roboto+Mono:wght@400;700&family=Rubik+Mono+One&family=Space+Grotesk:wght@700&family=Syne:wght@800&family=Unbounded:wght@800&family=UnifrakturMaguntia&family=Zain:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="css/stonefonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- ================= ÜST ÇUBUK ================= -->
+  <header class="top">
+    <div class="brand">
+      <button class="back" id="shellBack" type="button" title="Ana sayfa — Esc">←</button>
+      <h1>POSTER<span class="dot">.</span></h1>
+      <span class="toolname" id="shellName"></span>
+    </div>
+    <button id="shellSwap" type="button" title="Tuval modu: tüm paneller tek ekranda">Tuval modu ⇄</button>
+    <button class="big" id="tRandom" title="Rastgele şablon, palet ve yazı tipi">Şaşırt beni ⚄</button>
+    <div class="tgroup">
+      <button class="ic" id="tUndo" title="Geri al — Ctrl+Z"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="ic" id="tRedo" title="Yinele — Ctrl+Shift+Z"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    </div>
+    <div class="tgroup">
+      <button class="ic play" id="tPlay" title="Oynat — Shift+Boşluk"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    </div>
+    <div class="tgroup zoom">
+      <button class="ic" id="tZoomOut" title="Uzaklaş — Ctrl+-">−</button>
+      <button class="zval" id="tZoom" title="Sığdır — Ctrl+0">100%</button>
+      <button class="ic" id="tZoomIn" title="Yakınlaş — Ctrl++">+</button>
+    </div>
+    <span class="docsize" id="tDocSize"></span>
+    <div class="spacer"></div>
+    <div class="export">
+      <label class="chk" title="Arka planı dışa aktarmada şeffaf bırak"><input type="checkbox" id="tTransparent">Şeffaf</label>
+      <select id="tMult" title="Çözünürlük"><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select>
+      <button id="tPng">PNG ↓</button><button id="tJpg">JPG ↓</button>
+      <button id="tSvg" title="Vektör SVG — metin ve temel şekiller vektör, yazı tipi gömülü">SVG ↓</button>
+      <button id="tVid" title="Hareketli metinlerin kusursuz döngüsü — WebM (VP9)">Video ↓</button>
+      <button id="tZip" title="Feed + Hikâye + Bülten PNG'leri, proje ve metinler tek ZIP'te">ZIP ↓</button>
+    </div>
+    <button class="themeBtn" type="button">Açık</button>
+  </header>
+
+  <!-- ================= ARAÇ RAYI ================= -->
+  <nav class="rail" id="rail">
+    <button class="tool on" data-tool="select" title="Seç / taşı — V"><svg viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.5L9 19z"/></svg><span>Seç</span></button>
+    <button class="tool" data-tool="text" title="Metin — T"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg><span>Metin</span></button>
+    <button class="tool" data-tool="shape" title="Şekil — U"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="9" height="9"/><circle cx="16" cy="8" r="5"/></svg><span>Şekil</span></button>
+    <button class="tool" data-tool="image" title="Görsel ekle — I"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg><span>Görsel</span></button>
+    <button class="tool" data-tool="pen" title="Kalem — P"><svg viewBox="0 0 24 24"><path d="M4 20c4-1 5-6 9-9s6-2 7-5"/><path d="M4 20l2-5"/></svg><span>Kalem</span></button>
+    <button class="tool" data-tool="hand" title="El / kaydır — H (ya da Boşluk + sürükle)"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v6M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6s-5-2-7-5l-1.5-2.5a1.5 1.5 0 0 1 2.5-1.6L8 13"/></svg><span>El</span></button>
+    <i class="sep"></i>
+    <button class="tool act" id="rBg" title="Arka planı kaldır (seçili görsel)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M3 3l18 18" class="slash"/></svg><span>Arka plan</span></button>
+    <button class="tool act" id="rCas" title="İçeriğe duyarlı ölçekle — Alt+Ctrl+Shift+C"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/><path d="M9 5v14M15 5v14" opacity=".45"/></svg><span>Ölçekle</span></button>
+  </nav>
+
+  <!-- ================= SAHNE ================= -->
+  <main class="stage" id="stage">
+    <canvas id="view"></canvas>
+    <svg id="cv" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur id="gooBlur" stdDeviation="8"/><feColorMatrix id="gooMatrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 40 -19"/></filter><filter id="grain" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix id="grainMatrix" in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 4 -0.8" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
+      <g id="gGrid"></g><g id="gGhost"></g><g id="gComb"></g><g id="gOut"></g><g id="gLive"></g>
+    </svg>
+    <textarea id="textEdit" lang="tr" spellcheck="false" autocomplete="off" hidden></textarea>
+    <!-- şablon galerisi: şablona bas, bitmiş tasarım tuvale kurulsun -->
+    <div class="gallery" id="gallery" hidden>
+      <div class="galIn">
+        <div class="gtop">
+          <h2>Şablonlar</h2>
+          <p id="galCount"></p>
+        </div>
+        <div class="ggrid" id="galGrid"></div>
+      </div>
+    </div>
+    <div class="modebar" id="modebar" hidden></div>
+    <div class="status" id="status"></div>
+    <div class="hintline" id="hintline">Çift tık: yazıyı düzenle · L: harfleri düzenle · Shift+Boşluk: oynat · Alt+sürükle: kopyala · Ctrl+sürükle: hizalamayı kapat · Ctrl+tekerlek: yakınlaş · Boşluk: kaydır</div>
+  </main>
+
+  <!-- ================= SAĞ PANEL ================= -->
+  <aside class="side" id="side">
+    <div id="props"></div>
+
+    <!-- ---------- Kalem paneli ---------- -->
+    <div class="mpanel" id="penPanel" hidden>
+      <section class="group">
+        <h3>Kalem <small>altın oranlı eğri motoru</small></h3>
+        <div class="ctl"><label for="smooth">Pürüzsüzlük</label><div class="range"><input id="smooth" type="range" min="4" max="90" step="0.5" value="26"><output id="smoothOut"></output></div></div>
+        <div class="ctl"><label for="golden">Altın kıvrım</label><div class="range"><input id="golden" type="range" min="0" max="100" step="0.5" value="75"><output id="goldenOut"></output></div></div>
+        <div class="ctl"><label for="width">Kalınlık</label><div class="range"><input id="width" type="range" min="1" max="160" step="0.5" value="8"><output id="widthOut"></output></div></div>
+        <div class="ctl"><label>Renk</label><div class="colorrow" id="penColorRow"><input type="color" id="penColor" value="#F2F2F2"></div></div>
+      </section>
+      <section class="group">
+        <div class="ctl"><label>Doku</label>
+          <div class="toggles t3">
+            <label class="toggle"><input type="radio" name="texture" value="solid" checked>Düz</label>
+            <label class="toggle"><input type="radio" name="texture" value="calligraphy">Kaligrafi</label>
+            <label class="toggle"><input type="radio" name="texture" value="pencil">Kurşun</label>
+            <label class="toggle"><input type="radio" name="texture" value="rough">Pürüzlü</label>
+            <label class="toggle"><input type="radio" name="texture" value="dots">Noktalı</label>
+            <label class="toggle"><input type="radio" name="texture" value="melt">Erime</label>
+          </div>
+        </div>
+        <div class="ctl" id="texCtl"><label for="tex">Doku miktarı</label><div class="range"><input id="tex" type="range" min="0" max="100" step="0.5" value="50"><output id="texOut"></output></div></div>
+        <div class="toggles t3">
+          <label class="toggle"><input id="showRaw" type="checkbox">Orijinal</label>
+          <label class="toggle"><input id="showComb" type="checkbox">Eğrilik</label>
+          <label class="toggle"><input id="showGrid" type="checkbox">Altın oran</label>
+        </div>
+        <div class="actions">
+          <button id="undo">Son çizgiyi sil</button>
+          <button id="clear">Temizle</button>
+        </div>
+      </section>
+      <section class="group">
+        <button class="wide accent" id="penCommit">Katmana dönüştür ✓ <kbd>Enter</kbd></button>
+        <div class="export">
+          <span class="exlabel">Çizimi indir</span>
+          <button class="dlSvg">SVG</button><button class="dlPng">PNG</button>
+        </div>
+        <p class="note">Başka araca geçince çizgiler otomatik olarak katmana dönüşür.</p>
+      </section>
+    </div>
+
+    <!-- ---------- İçeriğe duyarlı ölçekle ---------- -->
+    <div class="mpanel" id="casPanel" hidden>
+      <section class="group">
+        <h3>İçeriğe Duyarlı Ölçekle <small>Alt+Ctrl+Shift+C</small></h3>
+        <p class="note">Görsel sayfanın üzerinde. Kutunun tutamaçlarını sürükle: önemli bölgeler korunur, kalanı sıkışır ya da genişler.</p>
+        <div class="ctl"><label for="cW">Genişlik <span class="px" id="cWpx"></span></label><div class="range"><input id="cW" type="range" min="25" max="200" step="0.5" value="100"><output></output></div></div>
+        <div class="ctl"><label for="cH">Yükseklik <span class="px" id="cHpx"></span></label><div class="range"><input id="cH" type="range" min="25" max="200" step="0.5" value="100"><output></output></div></div>
+        <div class="ctl"><label for="cAmt">Miktar</label><div class="range"><input id="cAmt" type="range" min="0" max="100" step="1" value="100"><output></output></div></div>
+        <div class="toggles t2">
+          <label class="toggle"><input type="checkbox" id="cSkin">Ten tonlarını koru</label>
+          <label class="toggle"><input type="checkbox" id="cLock">Oranı kilitle</label>
+        </div>
+      </section>
+      <section class="group">
+        <div class="ctl"><label>Maske fırçası</label>
+          <div class="toggles t4">
+            <label class="toggle"><input type="radio" name="cBrush" value="off" checked>Kapalı</label>
+            <label class="toggle"><input type="radio" name="cBrush" value="protect">Koru</label>
+            <label class="toggle"><input type="radio" name="cBrush" value="remove">Kaldır</label>
+            <label class="toggle"><input type="radio" name="cBrush" value="erase">Silgi</label>
+          </div>
+        </div>
+        <div class="ctl"><label for="cBrushSize">Fırça boyutu</label><div class="range"><input id="cBrushSize" type="range" min="4" max="200" step="1" value="40"><output></output></div></div>
+        <div class="actions">
+          <button id="cMaskClear">Maskeyi temizle</button>
+          <button id="cRemoveObj">Nesneyi kaldır</button>
+        </div>
+        <p class="note"><span class="sw g"></span>Koru: bu bölge ezilmez. <span class="sw r"></span>Kaldır: önce bu pikseller atılır — "Nesneyi kaldır" objeyi siler, görüntüyü eski boyuna geri büyütür.</p>
+      </section>
+      <section class="group">
+        <div class="row2">
+          <button class="wide accent" id="cApply">Uygula ✓ <kbd>Enter</kbd></button>
+          <button class="wide" id="cCancel">İptal <kbd>Esc</kbd></button>
+        </div>
+        <div class="actions"><button id="cReset">100%'e dön</button></div>
+      </section>
+    </div>
+
+    <!-- ---------- Görsel penceresi / kırpma ---------- -->
+    <div class="mpanel" id="cropPanel" hidden>
+      <section class="group">
+        <h3>Görsel Penceresi <small>kadrajı ayarla</small></h3>
+        <p class="note">Çerçevenin <b>içinde sürükle</b>: kadraj kayar. <b>Tutamaçlar</b>: çerçeveyi özgürce şekillendir — görsel ezilmez, kırpma kendini uyarlar. Soluk görünen bölge kırpılan kısımdır.</p>
+        <div class="ctl"><label for="krZoom">Yakınlaşma <span class="px">[ ]</span></label><div class="range"><input id="krZoom" type="range" min="1" max="8" step=".01" value="1"><output></output></div></div>
+        <div class="actions">
+          <button id="krCenter">Odağı ortala</button>
+          <button id="krFit">Çerçeveyi kadraja uydur</button>
+        </div>
+      </section>
+      <section class="group">
+        <div class="ctl"><label>Çerçeve oranı</label>
+          <div class="toggles t4">
+            <button class="toggle" type="button" data-krasp="1:1">1:1</button>
+            <button class="toggle" type="button" data-krasp="4:5">4:5</button>
+            <button class="toggle" type="button" data-krasp="9:16">9:16</button>
+            <button class="toggle" type="button" data-krasp="3:2">3:2</button>
+            <button class="toggle" type="button" data-krasp="2:3">2:3</button>
+            <button class="toggle" type="button" data-krasp="16:9">16:9</button>
+          </div>
+        </div>
+      </section>
+      <section class="group">
+        <div class="row2">
+          <button class="wide accent" id="krApply">Uygula ✓ <kbd>Enter</kbd></button>
+          <button class="wide" id="krCancel">İptal <kbd>Esc</kbd></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ---------- Arka plan kaldır ---------- -->
+    <div class="mpanel" id="bgPanel" hidden>
+      <section class="group">
+        <h3>Arka Planı Kaldır <small>Yapay zekâ · cihazında çalışır</small></h3>
+        <div class="ctl"><label>Model</label>
+          <div class="toggles t3">
+            <label class="toggle" title="Her tür nesne: ürün, hayvan, insan, obje"><input type="radio" name="bModel" value="onnx-community/ISNet-ONNX" checked>Pro</label>
+            <label class="toggle" title="İnsan portresi için en hızlı ve en temiz sonuç"><input type="radio" name="bModel" value="Xenova/modnet">Portre</label>
+            <label class="toggle" title="BiRefNet: en ince detay (saç, tüy). Güçlü ekran kartı ister; çalışmazsa otomatik Pro'ya geçer"><input type="radio" name="bModel" value="onnx-community/BiRefNet_lite-ONNX">Ultra</label>
+          </div>
+        </div>
+        <div class="actions"><button id="bRerun">Yeniden hesapla</button><button id="bInvert">Tersine çevir</button></div>
+        <p class="note" id="bInfo">Görsel bilgisayarından dışarı gönderilmez. Model ilk kullanımda bir kez indirilir, sonra tarayıcı önbelleğinden açılır. Ekran kartı varsa GPU'da birkaç saniye, yoksa CPU'da ~20 saniye sürer.</p>
+      </section>
+      <section class="group">
+        <div class="ctl"><label>Görünüm</label>
+          <div class="toggles t3">
+            <label class="toggle"><input type="radio" name="bView" value="layers" checked>Katmanlar</label>
+            <label class="toggle"><input type="radio" name="bView" value="checker">Damalı</label>
+            <label class="toggle"><input type="radio" name="bView" value="overlay">Örtü</label>
+            <label class="toggle"><input type="radio" name="bView" value="black">Siyah</label>
+            <label class="toggle"><input type="radio" name="bView" value="white">Beyaz</label>
+            <label class="toggle"><input type="radio" name="bView" value="mask">Maske</label>
+          </div>
+        </div>
+      </section>
+      <section class="group">
+        <h4>Kenarı iyileştir</h4>
+        <div class="ctl"><label for="bDetail">Kenar detayı</label><div class="range"><input id="bDetail" type="range" min="0" max="100" step="1" value="70"><output></output></div></div>
+        <div class="ctl"><label for="bContrast">Kontrast</label><div class="range"><input id="bContrast" type="range" min="0" max="100" step="1" value="10"><output></output></div></div>
+        <div class="ctl"><label for="bShift">Kenarı kaydır</label><div class="range"><input id="bShift" type="range" min="-100" max="100" step="1" value="0"><output></output></div></div>
+        <div class="ctl"><label for="bFeather">Yumuşat</label><div class="range"><input id="bFeather" type="range" min="0" max="100" step="1" value="0"><output></output></div></div>
+        <div class="ctl"><label for="bDecon">Renk arındırma</label><div class="range"><input id="bDecon" type="range" min="0" max="100" step="1" value="60"><output></output></div></div>
+      </section>
+      <section class="group">
+        <h4>Fırçalar</h4>
+        <div class="toggles t4">
+          <label class="toggle" title="Fırça kapalı — tuvali kaydırabilirsin"><input type="radio" name="bBrush" value="off">Kapalı</label>
+          <label class="toggle" title="Geri getir"><input type="radio" name="bBrush" value="restore" checked>Getir</label>
+          <label class="toggle" title="Sil — X ile Getir/Sil arasında geç"><input type="radio" name="bBrush" value="erase">Sil</label>
+          <label class="toggle" title="Kenar fırçası: saç, tüy gibi ince kenarları yeniden hesaplar"><input type="radio" name="bBrush" value="refine">Kenar</label>
+        </div>
+        <div class="ctl"><label for="bSize">Boyut <span class="px">[ ]</span></label><div class="range"><input id="bSize" type="range" min="4" max="400" step="1" value="60"><output></output></div></div>
+        <div class="ctl"><label for="bHard">Sertlik</label><div class="range"><input id="bHard" type="range" min="0" max="100" step="1" value="40"><output></output></div></div>
+        <div class="ctl"><label for="bFlow">Akış</label><div class="range"><input id="bFlow" type="range" min="5" max="100" step="1" value="100"><output></output></div></div>
+        <div class="actions"><button id="bPaintClear">Fırça izlerini sil</button></div>
+      </section>
+      <section class="group">
+        <div class="row2">
+          <button class="wide accent" id="bApply">Uygula ✓ <kbd>Enter</kbd></button>
+          <button class="wide" id="bCancel">İptal <kbd>Esc</kbd></button>
+        </div>
+        <p class="note">Maske tahribatsızdır: istediğin zaman "Maskeyi düzenle" ile geri dönebilirsin.</p>
+      </section>
+    </div>
+
+    <!-- ---------- Katmanlar ---------- -->
+    <section class="layers" id="layersBox">
+      <div class="lhead"><h3>Katmanlar</h3><span class="muted" id="layerCount"></span></div>
+      <ul id="layerList"></ul>
+    </section>
+  </aside>
+</div>
+
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+<div class="prog" id="prog" hidden><div class="pbar"><i></i></div><span></span><button type="button">İptal</button></div>
+<div class="toast" id="toast"></div>
+
+<!-- ================= ANA SAYFA ================= -->
+<div class="home" id="home">
+  <div class="homeIn">
+    <h1>POSTER<span class="dot">.</span></h1>
+    <p class="lede">Ne yapacağını seç. Belge ortak kalır — araç değiştirince katmanların yerinde durur.</p>
+    <div class="cards" id="homeGrid"></div>
+    <button class="cont" id="homeCont" type="button">Son çalışma</button>
+  </div>
+</div>
+
+<!-- ================= SORU KUTUSU ================= -->
+<div class="ask" id="ask" hidden>
+  <div class="askBox">
+    <h3 id="askTitle"></h3>
+    <p id="askBody"></p>
+    <div class="actions" id="askActions"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/doc.js"></script>
+<script src="js/glyph.js"></script>
+<script src="js/split.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/inkfx.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/cas.js"></script>
+<script src="js/bg.js"></script>
+<script src="js/crop.js"></script>
+<script src="js/webm.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/stonedata.js"></script>
+<script src="js/stone.js"></script>
+<script src="js/out.js"></script>
+<script src="js/proj.js"></script>
+<script>App.init();</script>
+</body>
+</html>
