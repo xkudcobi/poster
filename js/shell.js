@@ -52,6 +52,39 @@ const TOOLS=[
    ic:'<path d="M12 3l3.2 4.2L21 9l-4 4 .8 6-5.8-2.8L6.2 19 7 13l-4-4 5.8-1.8z"/>',
    rail:[], bos:[], kat:[]},
 
+  /* dışarıdan taşınan iki araç: ikisi de kendi çalışma alanını kuruyor, POSTER'ın rayı
+     ve katman paneli bu alanlarda susuyor — bkz. js/cut.js, js/border.js */
+  {k:'cut',n:'Kes çıkar',d:'Fotoğraf + renkli panel — şekilleri iki taraftan kes',
+   ic:'<path d="M6 4l12 12M18 4L6 16"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/>',
+   rail:[], bos:[], kat:[]},
+
+  {k:'border',n:'Çerçeve',d:'25 çizgi işi çerçeve — fotoğrafa ya da videoya',
+   ic:'<rect x="3" y="3" width="18" height="18"/><rect x="6.5" y="6.5" width="11" height="11"/><path d="M3 3l3.5 3.5M21 3l-3.5 3.5M3 21l3.5-3.5M21 21l-3.5-3.5"/>',
+   rail:[], bos:[], kat:[]},
+
+  /* marfo'dan taşınan ilk araç — kendi çalışma alanı, bkz. js/tessera.js */
+  {k:'tessera',n:'Mozaik',d:'Yazıyı karo karo döşe — altı bordür, PNG ve SVG',
+   ic:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+   rail:[], bos:[], kat:[]},
+
+  /* marfo'dan ikinci araç — kendi çalışma alanı, WebGL motoru, bkz. js/halo.js */
+  {k:'halo',n:'Hale',d:'Yazıyı erit — üstünde gezindiğin yer akar, çevresi ısıl hale',
+   ic:'<path d="M12 4c3.3 0 6 2.7 6 6 0 3.3-2.7 6-6 6s-6-2.7-6-6c0-3.3 2.7-6 6-6z"/><path d="M12 8.5c.9 0 1.6.7 1.6 1.5S12.9 11.5 12 11.5s-1.6-.7-1.6-1.5S11.1 8.5 12 8.5z"/><path d="M8 18c1 1.4 2.4 2.2 4 2.2s3-.8 4-2.2"/>',
+   rail:[], bos:[], kat:[]},
+
+  {k:'molten',n:'Eriyik',d:'Harfleri damla damla yoğur — kendi sıvı yazı tipini çıkar (OTF)',
+   ic:'<path d="M12 3c0 3-3 4.5-3 7.5a3 3 0 0 0 6 0C15 7.5 12 6 12 3z"/><path d="M6 13c0 2-1.8 2.8-1.8 4.6A1.8 1.8 0 0 0 7.8 17.6C7.8 15.8 6 15 6 13z"/><path d="M18 13c0 2-1.8 2.8-1.8 4.6a1.8 1.8 0 0 0 3.6 0C19.8 15.8 18 15 18 13z"/>',
+   rail:[], bos:[], kat:[]},
+
+  {k:'moltenposter',n:'Sıvı poster',d:'Eriyik harflerle poster — akan, yankılanan başlıklar',
+   ic:'<path d="M4 6h16"/><path d="M6 11c1.4 0 2 1.2 3.2 1.2S11 11 12.4 11s2 1.2 3.2 1.2S17.6 11 19 11"/><path d="M5 15c1.4 0 2 1.2 3.2 1.2S10 15 11.4 15s2 1.2 3.2 1.2S16.6 15 18 15"/><rect x="3" y="3" width="18" height="18" rx="1"/>',
+   rail:[], bos:[], kat:[]},
+
+  /* marfo'dan dördüncü araç — kendi çalışma alanı, bkz. js/kinetik.js */
+  {k:'kinetik',n:'Kinetik',d:'Sözcükleri üst üste ger — 12 hareket şablonu, PNG · SVG · WebM',
+   ic:'<path d="M3 6h18"/><path d="M3 11h12"/><path d="M3 16h18"/><path d="M3 21h8"/>',
+   rail:[], bos:[], kat:[]},
+
   {k:'presets',n:'Şablonlar',d:'33 hazır tasarım — birine bas, üzerinde çalış',
    ic:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/>',
    rail:['select','text','hand'], any:true,
@@ -105,6 +138,13 @@ function sync(){
   }
   if(window.Gallery)Gallery.sync(cur);
   if(window.Stone)Stone.sync(cur);
+  if(window.Cut)Cut.sync(cur);
+  if(window.Border)Border.sync(cur);
+  if(window.Tessera)Tessera.sync(cur);
+  if(window.Halo)Halo.sync(cur);
+  if(window.Molten)Molten.sync(cur);
+  if(window.MoltenPoster)MoltenPoster.sync(cur);
+  if(window.Kinetik)Kinetik.sync(cur);
 }
 /* görünümü değiştir. push=false ise tarayıcı geçmişine dokunulmaz
    (geri/ileri tuşundan gelirken yeni kayıt eklememek için). */
