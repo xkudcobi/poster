@@ -527,16 +527,16 @@ button:focus-visible,input[type=range]:focus-visible{outline:1px solid var(--on)
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---- ortak: çalışma alanı kabuğu ---- */
-.co-pane,.br-pane,.te-pane,.ha-pane,.mo-pane,.mp-pane,.ki-pane{position:absolute;inset:0;z-index:20;background:var(--bg);overflow:auto;display:none}
-.co-pane:not([hidden]),.br-pane:not([hidden]),.te-pane:not([hidden]),.ha-pane:not([hidden]),.mo-pane:not([hidden]),.mp-pane:not([hidden]),.ki-pane:not([hidden]){display:block}
-.co-wrap,.br-wrap,.te-wrap,.ha-wrap,.mo-wrap,.mp-wrap,.ki-wrap{max-width:1180px;margin:0 auto;padding:22px 24px 36px;
+.co-pane,.br-pane,.te-pane,.ha-pane,.mo-pane,.mp-pane,.ki-pane,.as-pane,.wv-pane{position:absolute;inset:0;z-index:20;background:var(--bg);overflow:auto;display:none}
+.co-pane:not([hidden]),.br-pane:not([hidden]),.te-pane:not([hidden]),.ha-pane:not([hidden]),.mo-pane:not([hidden]),.mp-pane:not([hidden]),.ki-pane:not([hidden]),.as-pane:not([hidden]),.wv-pane:not([hidden]){display:block}
+.co-wrap,.br-wrap,.te-wrap,.ha-wrap,.mo-wrap,.mp-wrap,.ki-wrap,.as-wrap,.wv-wrap{max-width:1180px;margin:0 auto;padding:22px 24px 36px;
   display:flex;flex-direction:column;gap:14px;align-items:center}
-.co-hint,.br-hint,.te-hint,.ha-hint,.mo-hint,.mp-hint,.ki-hint{margin:0;color:var(--muted);font-size:10.5px;letter-spacing:.05em;text-align:center}
-.co-acts,.br-acts,.te-acts,.ha-acts,.mo-acts,.mp-acts,.ki-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.co-big,.br-big,.te-big,.ha-big,.mo-big,.mp-big,.ki-big{font:inherit;letter-spacing:.06em;text-transform:uppercase;height:40px;
+.co-hint,.br-hint,.te-hint,.ha-hint,.mo-hint,.mp-hint,.ki-hint,.as-hint,.wv-hint{margin:0;color:var(--muted);font-size:10.5px;letter-spacing:.05em;text-align:center}
+.co-acts,.br-acts,.te-acts,.ha-acts,.mo-acts,.mp-acts,.ki-acts,.as-acts,.wv-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.co-big,.br-big,.te-big,.ha-big,.mo-big,.mp-big,.ki-big,.as-big,.wv-big{font:inherit;letter-spacing:.06em;text-transform:uppercase;height:40px;
   padding:0 20px;border:1px solid var(--line);background:var(--btn);color:var(--on);cursor:pointer;
   transition:border-color .15s,color .15s,background .15s}
-.co-big:hover,.br-big:hover,.te-big:hover,.ha-big:hover,.mo-big:hover,.mp-big:hover,.ki-big:hover{border-color:var(--accent);color:var(--accent)}
+.co-big:hover,.br-big:hover,.te-big:hover,.ha-big:hover,.mo-big:hover,.mp-big:hover,.ki-big:hover,.as-big:hover,.wv-big:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ---- ortak: renk damlaları ---- */
 .co-sws,.br-sws{display:flex;flex-wrap:wrap;gap:6px}
@@ -585,8 +585,8 @@ button:focus-visible,input[type=range]:focus-visible{outline:1px solid var(--on)
 .br-style[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 
 @media (max-width:760px){
-  .co-pane,.br-pane,.te-pane,.ha-pane,.mo-pane,.mp-pane,.ki-pane{position:relative;min-height:60vh}
-  .co-wrap,.br-wrap,.te-wrap,.ha-wrap,.mo-wrap,.mp-wrap,.ki-wrap{padding:14px 12px 24px}
+  .co-pane,.br-pane,.te-pane,.ha-pane,.mo-pane,.mp-pane,.ki-pane,.as-pane,.wv-pane{position:relative;min-height:60vh}
+  .co-wrap,.br-wrap,.te-wrap,.ha-wrap,.mo-wrap,.mp-wrap,.ki-wrap,.as-wrap,.wv-wrap{padding:14px 12px 24px}
   .br-stagebox canvas{max-height:56vh}
   .br-styles{grid-template-columns:repeat(4,1fr)}
 }
@@ -925,3 +925,56 @@ button:focus-visible,input[type=range]:focus-visible{outline:1px solid var(--on)
   .ki-motion{padding:6px}
   .ki-pbtn,.ki-mbtn{font-size:9.5px;padding:3px 7px}
 }
+
+/* ---- ASCII stüdyo (ascii): çalışma alanı ----
+   Hepsi .as- önekli: POSTER'ın kendi birimleriyle çakışmıyor. */
+.as-board{width:100%;display:grid;place-items:center;background:var(--stage);
+  border:1px solid var(--line);padding:16px;overflow:auto;position:relative;min-height:300px}
+.as-board canvas#asCv{display:block;max-width:100%;height:auto;touch-action:none;
+  /* ZORUNLU: body'nin letter-spacing'i miras yoluyla tuval yazısına da geçiyor
+     (bkz. .ki-board canvas#kiCv) — motor karakterleri doğrudan bu tuvale
+     bastığı için önizleme kendi çıktısından ayrışır. */
+  letter-spacing:normal;word-spacing:normal}
+.as-board.drag{outline:1.5px dashed var(--accent);outline-offset:-8px}
+/* canlı katman: ASCII tuvaliyle aynı kutuyu paylaşan ikinci tuval.
+   .as-stack ikisini üst üste tutuyor (board'un kendisi grid, ortalıyor).
+   Varsayılan arkada (z-index 1); "üstte" seçilince .gl-above 3'e çıkarıyor. */
+.as-stack{position:relative;display:block;max-width:100%;line-height:0}
+.as-board canvas#asCv{position:relative;z-index:2}
+.as-board canvas#asGl{position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:1;letter-spacing:normal}
+.as-board.gl-above canvas#asGl{z-index:3}
+.as-panel .note.warn{color:var(--accent)}
+.as-empty{position:absolute;inset:0;display:grid;place-content:center;gap:6px;
+  text-align:center;pointer-events:none;color:var(--muted)}
+.as-empty[hidden]{display:none}
+.as-empty strong{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.as-empty span{font-size:10.5px;letter-spacing:.05em}
+.as-panel input[type="text"]{width:100%;font:inherit;font-size:11px;padding:7px 8px;
+  background:var(--btn);color:var(--on);border:1px solid var(--line)}
+.as-panel button[disabled]{opacity:.4;cursor:not-allowed}
+.as-panel .ctl.off{opacity:.4}
+
+/* ---- Karakter dalgası (wave): çalışma alanı ----
+   Hepsi .wv- önekli: POSTER'ın kendi birimleriyle çakışmıyor. */
+.wv-board{width:100%;display:grid;place-items:center;background:var(--stage);
+  border:1px solid var(--line);padding:16px;overflow:auto;position:relative;min-height:300px}
+.wv-board canvas#wvCv{display:block;max-width:100%;height:auto;touch-action:none;
+  /* ZORUNLU: body'nin letter-spacing'i miras yoluyla tuval yazisina da geciyor
+     (bkz. .as-board canvas#asCv) — Karakter bicemi harfleri dogrudan bu tuvale
+     bastigi icin onizleme kendi cıktisindan ayrisir. */
+  letter-spacing:normal;word-spacing:normal}
+.wv-board.drag{outline:1.5px dashed var(--accent);outline-offset:-8px}
+.wv-empty{position:absolute;inset:0;display:grid;place-content:center;gap:6px;
+  text-align:center;pointer-events:none;color:var(--muted)}
+.wv-empty[hidden]{display:none}
+.wv-empty strong{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.wv-empty span{font-size:10.5px;letter-spacing:.05em}
+.wv-panel button[disabled]{opacity:.4;cursor:not-allowed}
+.wv-panel .ctl.off{opacity:.4}
+.wv-panel .sub{color:var(--ghost);font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;margin:4px 0 0}
+.wv-sw{display:flex;gap:7px;flex-wrap:wrap}
+.wv-chip{width:26px;height:26px;border-radius:6px;border:0;cursor:pointer;
+  box-shadow:0 0 0 1px var(--line);padding:0}
+.wv-chip.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent)}

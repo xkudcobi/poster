@@ -26,9 +26,11 @@ GIF, ZIP, proje dosyası) · Tuval modu (hepsi tek ekranda)
 | **Eriyik** | Kendi sıvı yazı tipini düğüm düğüm yoğur | SVG · PNG · **OTF** · katman |
 | **Sıvı poster** | Eriyik harflerle akan, yankılanan başlıklar | PNG · SVG · katman |
 | **Kinetik** | Sözcükleri üst üste ger — 12 hareket şablonu, stroboskop, büküm | PNG 1×–3× · SVG · WebM · katman |
+| **ASCII stüdyo** | Görseli, GIF'i ya da videoyu karakterlere çevir — 45 biçem, 23 karakter kümesi, 82 hazır görünüm, 19 tarama algoritması, **9 sahnelik canlı katman** | PNG · JPG · GIF · MP4 · WebM · düz metin · katman |
+| **Karakter dalgası** | Görseli ya da videoyu hücre hücre ölç; karaktere, noktaya, tuğlaya, izometrik küpe çevir | PNG 1×–3× · düz metin · WebM · katman |
 
-Hepsi tarayıcıda çalışıyor: video paketleyicisi, GIF yazıcısı ve OTF yazıcısı
-dahil hiçbir şey dış kütüphaneye ya da sunucuya bağlı değil.
+Hepsi tarayıcıda çalışıyor: video paketleyicisi, GIF yazıcısı, OTF yazıcısı ve
+ASCII motoru dahil hiçbir şey dış kütüphaneye ya da sunucuya bağlı değil.
 
 ## Yerelde çalıştırmak
 

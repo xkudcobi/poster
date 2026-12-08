@@ -1,0 +1,1632 @@
+/*! figlet 1.11.4 | MIT | unmodified; see THIRD_PARTY.md */
+var T=`flf2a\x7F 4 3 8 15 11 0 10127 242
+Bubble by Glenn Chappell 4/93
+Includes characters 128-255
+Enhanced for Latin-2,3,4 by John Cowan <cowan@ccil.org>
+Latin character sets supported only if your screen font does
+figlet release 2.2 -- November 1996
+Permission is hereby given to modify this font, as long as the
+modifier's name is placed on a comment line.
+
+Modified by Paul Burton <solution@earthlink.net> 12/96 to include new parameter
+supported by FIGlet and FIGWin.  May also be slightly modified for better use
+of new full-width/kern/smush alternatives, but default output is NOT changed.
+ \x7F@
+ \x7F@
+ \x7F@
+ \x7F@@
+   _  @
+  / \\ @
+ ( ! )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( " )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( # )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( $ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( % )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( & )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ' )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ( )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ) )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( * )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( + )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( , )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( - )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( . )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( / )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 0 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 1 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 2 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 3 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 4 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 5 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 6 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 7 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 8 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( 9 )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( : )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ; )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( < )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( = )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( > )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ? )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( @ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( A )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( B )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( C )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( D )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( E )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( F )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( G )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( H )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( I )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( J )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( K )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( L )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( M )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( N )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( O )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( P )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( Q )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( R )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( S )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( T )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( U )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( V )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( W )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( X )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( Y )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( Z )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( [ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \\ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ] )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ^ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( _ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \` )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( a )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( b )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( c )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( d )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( e )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( f )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( g )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( h )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( i )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( j )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( k )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( l )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( m )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( n )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( o )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( p )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( q )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( r )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( s )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( t )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( u )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( v )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( w )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( x )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( y )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( z )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( { )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( | )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( } )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( ~ )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+128
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+129
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+130
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+131
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+132
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+133
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+134
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+135
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+136
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+137
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+138
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+139
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+140
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+141
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+142
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+143
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+144
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+145
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+146
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+147
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+148
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+149
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+150
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+151
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+152
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+153
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+154
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+155
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+156
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+157
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+158
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+159
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+160  NO-BREAK SPACE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+161  INVERTED EXCLAMATION MARK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+162  CENT SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+163  POUND SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+164  CURRENCY SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+165  YEN SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+166  BROKEN BAR
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+167  SECTION SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+168  DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+169  COPYRIGHT SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+170  FEMININE ORDINAL INDICATOR
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+171  LEFT-POINTING DOUBLE ANGLE QUOTATION MARK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+172  NOT SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+173  SOFT HYPHEN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+174  REGISTERED SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+175  MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+176  DEGREE SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+177  PLUS-MINUS SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+178  SUPERSCRIPT TWO
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+179  SUPERSCRIPT THREE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+180  ACUTE ACCENT
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+181  MICRO SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+182  PILCROW SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+183  MIDDLE DOT
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+184  CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+185  SUPERSCRIPT ONE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+186  MASCULINE ORDINAL INDICATOR
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+187  RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+188  VULGAR FRACTION ONE QUARTER
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+189  VULGAR FRACTION ONE HALF
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+190  VULGAR FRACTION THREE QUARTERS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+191  INVERTED QUESTION MARK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+192  LATIN CAPITAL LETTER A WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+193  LATIN CAPITAL LETTER A WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+194  LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+195  LATIN CAPITAL LETTER A WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+196  LATIN CAPITAL LETTER A WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+197  LATIN CAPITAL LETTER A WITH RING ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+198  LATIN CAPITAL LETTER AE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+199  LATIN CAPITAL LETTER C WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+200  LATIN CAPITAL LETTER E WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+201  LATIN CAPITAL LETTER E WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+202  LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+203  LATIN CAPITAL LETTER E WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+204  LATIN CAPITAL LETTER I WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+205  LATIN CAPITAL LETTER I WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+206  LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+207  LATIN CAPITAL LETTER I WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+208  LATIN CAPITAL LETTER ETH
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+209  LATIN CAPITAL LETTER N WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+210  LATIN CAPITAL LETTER O WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+211  LATIN CAPITAL LETTER O WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+212  LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+213  LATIN CAPITAL LETTER O WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+214  LATIN CAPITAL LETTER O WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+215  MULTIPLICATION SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+216  LATIN CAPITAL LETTER O WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+217  LATIN CAPITAL LETTER U WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+218  LATIN CAPITAL LETTER U WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+219  LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+220  LATIN CAPITAL LETTER U WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+221  LATIN CAPITAL LETTER Y WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+222  LATIN CAPITAL LETTER THORN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+223  LATIN SMALL LETTER SHARP S
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+224  LATIN SMALL LETTER A WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+225  LATIN SMALL LETTER A WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+226  LATIN SMALL LETTER A WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+227  LATIN SMALL LETTER A WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+228  LATIN SMALL LETTER A WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+229  LATIN SMALL LETTER A WITH RING ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+230  LATIN SMALL LETTER AE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+231  LATIN SMALL LETTER C WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+232  LATIN SMALL LETTER E WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+233  LATIN SMALL LETTER E WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+234  LATIN SMALL LETTER E WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+235  LATIN SMALL LETTER E WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+236  LATIN SMALL LETTER I WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+237  LATIN SMALL LETTER I WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+238  LATIN SMALL LETTER I WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+239  LATIN SMALL LETTER I WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+240  LATIN SMALL LETTER ETH
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+241  LATIN SMALL LETTER N WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+242  LATIN SMALL LETTER O WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+243  LATIN SMALL LETTER O WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+244  LATIN SMALL LETTER O WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+245  LATIN SMALL LETTER O WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+246  LATIN SMALL LETTER O WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+247  DIVISION SIGN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+248  LATIN SMALL LETTER O WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+249  LATIN SMALL LETTER U WITH GRAVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+250  LATIN SMALL LETTER U WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+251  LATIN SMALL LETTER U WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+252  LATIN SMALL LETTER U WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+253  LATIN SMALL LETTER Y WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+254  LATIN SMALL LETTER THORN
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+255  LATIN SMALL LETTER Y WITH DIAERESIS
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0100  LATIN CAPITAL LETTER A WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0101  LATIN SMALL LETTER A WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0102  LATIN CAPITAL LETTER A WITH BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0103  LATIN SMALL LETTER A WITH BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0104  LATIN CAPITAL LETTER A WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0105  LATIN SMALL LETTER A WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0106  LATIN CAPITAL LETTER C WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0107  LATIN SMALL LETTER C WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0108  LATIN CAPITAL LETTER C WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0109  LATIN SMALL LETTER C WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x010A  LATIN CAPITAL LETTER C WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x010B  LATIN SMALL LETTER C WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x010C  LATIN CAPITAL LETTER C WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x010D  LATIN SMALL LETTER C WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x010E  LATIN CAPITAL LETTER D WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x010F  LATIN SMALL LETTER D WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0110  LATIN CAPITAL LETTER D WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0111  LATIN SMALL LETTER D WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0112  LATIN CAPITAL LETTER E WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0113  LATIN SMALL LETTER E WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0116  LATIN CAPITAL LETTER E WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0117  LATIN SMALL LETTER E WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0118  LATIN CAPITAL LETTER E WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0119  LATIN SMALL LETTER E WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x011A  LATIN CAPITAL LETTER E WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x011B  LATIN SMALL LETTER E WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x011C  LATIN CAPITAL LETTER G WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x011D  LATIN SMALL LETTER G WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x011E  LATIN CAPITAL LETTER G WITH BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x011F  LATIN SMALL LETTER G WITH BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0120  LATIN CAPITAL LETTER G WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0121  LATIN SMALL LETTER G WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0122  LATIN CAPITAL LETTER G WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0123  LATIN SMALL LETTER G WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0124  LATIN CAPITAL LETTER H WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0125  LATIN SMALL LETTER H WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0126  LATIN CAPITAL LETTER H WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0127  LATIN SMALL LETTER H WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0128  LATIN CAPITAL LETTER I WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0129  LATIN SMALL LETTER I WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x012A  LATIN CAPITAL LETTER I WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x012B  LATIN SMALL LETTER I WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x012E  LATIN CAPITAL LETTER I WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x012F  LATIN SMALL LETTER I WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0130  LATIN CAPITAL LETTER I WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0131  LATIN SMALL LETTER DOTLESS I
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0134  LATIN CAPITAL LETTER J WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0135  LATIN SMALL LETTER J WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0136  LATIN CAPITAL LETTER K WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0137  LATIN SMALL LETTER K WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0138  LATIN SMALL LETTER KRA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0139  LATIN CAPITAL LETTER L WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x013A  LATIN SMALL LETTER L WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x013B  LATIN CAPITAL LETTER L WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x013C  LATIN SMALL LETTER L WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x013D  LATIN CAPITAL LETTER L WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x013E  LATIN SMALL LETTER L WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0141  LATIN CAPITAL LETTER L WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0142  LATIN SMALL LETTER L WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0143  LATIN CAPITAL LETTER N WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0144  LATIN SMALL LETTER N WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0145  LATIN CAPITAL LETTER N WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0146  LATIN SMALL LETTER N WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0147  LATIN CAPITAL LETTER N WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0148  LATIN SMALL LETTER N WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x014A  LATIN CAPITAL LETTER ENG
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x014B  LATIN SMALL LETTER ENG
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x014C  LATIN CAPITAL LETTER O WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x014D  LATIN SMALL LETTER O WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0150  LATIN CAPITAL LETTER O WITH DOUBLE ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0151  LATIN SMALL LETTER O WITH DOUBLE ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0154  LATIN CAPITAL LETTER R WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0155  LATIN SMALL LETTER R WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0156  LATIN CAPITAL LETTER R WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0157  LATIN SMALL LETTER R WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0158  LATIN CAPITAL LETTER R WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0159  LATIN SMALL LETTER R WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x015A  LATIN CAPITAL LETTER S WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x015B  LATIN SMALL LETTER S WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x015C  LATIN CAPITAL LETTER S WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x015D  LATIN SMALL LETTER S WITH CIRCUMFLEX
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x015E  LATIN CAPITAL LETTER S WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x015F  LATIN SMALL LETTER S WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0160  LATIN CAPITAL LETTER S WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0161  LATIN SMALL LETTER S WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0162  LATIN CAPITAL LETTER T WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0163  LATIN SMALL LETTER T WITH CEDILLA
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0164  LATIN CAPITAL LETTER T WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0165  LATIN SMALL LETTER T WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0166  LATIN CAPITAL LETTER T WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0167  LATIN SMALL LETTER T WITH STROKE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0168  LATIN CAPITAL LETTER U WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0169  LATIN SMALL LETTER U WITH TILDE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x016A  LATIN CAPITAL LETTER U WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x016B  LATIN SMALL LETTER U WITH MACRON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x016C  LATIN CAPITAL LETTER U WITH BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x016D  LATIN SMALL LETTER U WITH BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x016E  LATIN CAPITAL LETTER U WITH RING ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x016F  LATIN SMALL LETTER U WITH RING ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0170  LATIN CAPITAL LETTER U WITH DOUBLE ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0171  LATIN SMALL LETTER U WITH DOUBLE ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0172  LATIN CAPITAL LETTER U WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0173  LATIN SMALL LETTER U WITH OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x0179  LATIN CAPITAL LETTER Z WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x017A  LATIN SMALL LETTER Z WITH ACUTE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x017B  LATIN CAPITAL LETTER Z WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x017C  LATIN SMALL LETTER Z WITH DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x017D  LATIN CAPITAL LETTER Z WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x017E  LATIN SMALL LETTER Z WITH CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x02C7  CARON
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x02D8  BREVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x02D9  DOT ABOVE
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x02DB  OGONEK
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+0x02DD  DOUBLE ACUTE ACCENT
+   _  @
+  / \\ @
+ ( \uFFFD )@
+  \\_/ @@
+`;export{T as default};

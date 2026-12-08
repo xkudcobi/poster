@@ -85,6 +85,18 @@ const TOOLS=[
    ic:'<path d="M3 6h18"/><path d="M3 11h12"/><path d="M3 16h18"/><path d="M3 21h8"/>',
    rail:[], bos:[], kat:[]},
 
+  /* dışarıdan alınan ASCII motoruyla çalışan araç — kendi çalışma alanı,
+     motor js/vendor/ascii-engine/, bkz. js/ascii.js */
+  {k:'ascii',n:'ASCII stüdyo',d:'Görsel, GIF ve videoyu karaktere çevir — 45 biçem, 23 karakter kümesi',
+   ic:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 9h3M7.5 9v6M12 9l2 6 2-6M18 9v6"/>',
+   rail:[], bos:[], kat:[]},
+
+  /* ikinci dış ASCII kaynağı — motor okunur olduğu için vendor'lanmadı,
+     yeniden yazıldı; kendi çalışma alanı, bkz. js/wave.js */
+  {k:'wave',n:'Karakter dalgası',d:'Görsel ve videoyu hücreye çevir — 9 biçem, tuğla, küp, bozulma',
+   ic:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15c1.2 0 1.8-1.2 3-1.2S12 15 13.2 15s1.8-1.2 3-1.2S18 15 18 15"/><circle cx="8" cy="9" r="1.2"/><circle cx="12" cy="9" r="1.2"/><circle cx="16" cy="9" r="1.2"/>',
+   rail:[], bos:[], kat:[]},
+
   {k:'presets',n:'Şablonlar',d:'33 hazır tasarım — birine bas, üzerinde çalış',
    ic:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/>',
    rail:['select','text','hand'], any:true,
@@ -145,6 +157,8 @@ function sync(){
   if(window.Molten)Molten.sync(cur);
   if(window.MoltenPoster)MoltenPoster.sync(cur);
   if(window.Kinetik)Kinetik.sync(cur);
+  if(window.Ascii)Ascii.sync(cur);
+  if(window.Wave)Wave.sync(cur);
 }
 /* görünümü değiştir. push=false ise tarayıcı geçmişine dokunulmaz
    (geri/ileri tuşundan gelirken yeni kayıt eklememek için). */
